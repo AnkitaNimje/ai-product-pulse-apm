@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Product Pulse — APM Portfolio</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#f6f7fb;color:#171923}
+button,input,textarea{font:inherit}.app{display:flex;min-height:100vh}.side{width:235px;background:#10121a;color:#fff;padding:24px 16px;position:fixed;inset:0 auto 0 0}.logo{font-weight:850;font-size:20px;margin:0 10px 28px}.logo i{color:#8d7dff;font-style:normal}.nav button{display:block;width:100%;border:0;background:none;color:#aeb4c4;text-align:left;padding:11px 12px;border-radius:9px;margin:3px 0;cursor:pointer}.nav button.active,.nav button:hover{background:#232633;color:#fff}.main{margin-left:235px;padding:30px 38px;width:calc(100% - 235px)}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.head h1{margin:0;font-size:27px}.head p{margin:5px 0;color:#6d7280}.pill{padding:7px 10px;border-radius:20px;background:#ece9ff;color:#5949df;font-size:12px;font-weight:750}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid #e7e8ee;border-radius:14px;padding:18px;box-shadow:0 2px 8px #1111}.metric small,.muted{color:#777d8a}.metric strong{display:block;font-size:27px;margin:7px 0}.up{color:#159570;font-size:12px}.two{display:grid;grid-template-columns:1.3fr .9fr;gap:14px;margin-top:14px}.card h2{font-size:16px;margin:0 0 15px}.chart{height:270px}.row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #eee}.score{font-weight:800;color:#5748dc}.btn{border:1px solid #dddfea;background:#fff;border-radius:8px;padding:9px 12px;cursor:pointer}.primary{background:#6252ed;color:#fff;border-color:#6252ed}.input,.area{width:100%;padding:11px;border:1px solid #dddfea;border-radius:9px;margin:7px 0 12px}.area{min-height:110px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{background:#f8f7ff;border:1px solid #e5e1ff;border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.5}.feedback{display:grid;grid-template-columns:1fr 100px 100px;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.tag{font-size:11px;background:#f0f1f6;border-radius:12px;padding:5px 8px;text-align:center}.case{line-height:1.6}@media(max-width:900px){.side{width:65px}.logo{font-size:0}.logo i{font-size:19px}.nav button{font-size:0}.nav button:first-letter{font-size:18px}.main{margin-left:65px;width:calc(100% - 65px);padding:22px}.grid,.two{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style></head>
+<body><div class="app">
+<aside class="side"><div class="logo">AI <i>Pulse</i></div><nav class="nav">
+<button class="active" onclick="show('overview',this)">▦ &nbsp; Overview</button>
+<button onclick="show('insights',this)">◉ &nbsp; Insights</button>
+<button onclick="show('prioritize',this)">◇ &nbsp; Prioritize</button>
+<button onclick="show('prd',this)">▤ &nbsp; PRD Generator</button>
+<button onclick="show('feedback',this)">☷ &nbsp; Feedback</button>
+<button onclick="show('case',this)">◎ &nbsp; Case Study</button>
+</nav></aside>
+<main class="main"><div class="head"><div><h1>AI Product Pulse</h1><p>AI-assisted product discovery & decision workspace</p></div><span class="pill">AI-assisted prototype</span></div>
+
+<section id="overview" class="page active"><div class="grid">
+<div class="card metric"><small>Weekly active users</small><strong>24.8K</strong><span class="up">↑ 12.4%</span></div>
+<div class="card metric"><small>Activation rate</small><strong>68.2%</strong><span class="up">↑ 4.8%</span></div>
+<div class="card metric"><small>Feature adoption</small><strong>41.7%</strong><span class="up">↑ 7.1%</span></div>
+<div class="card metric"><small>NPS</small><strong>54</strong><span class="up">↑ 6 pts</span></div></div>
+<div class="two"><div class="card"><h2>Activation trend</h2><div class="chart"><canvas id="trend"></canvas></div></div>
+<div class="card"><h2>AI opportunity ranking</h2>
+<div class="row"><div><b>One-click onboarding</b><div class="muted">High setup drop-off</div></div><span class="score">9.1</span></div>
+<div class="row"><div><b>Smart reminders</b><div class="muted">Frequent user request</div></div><span class="score">8.4</span></div>
+<div class="row"><div><b>Team analytics</b><div class="muted">Expansion potential</div></div><span class="score">7.8</span></div>
+<div class="row"><div><b>Export improvements</b><div class="muted">Low effort</div></div><span class="score">7.2</span></div></div></div></section>
+
+<section id="insights" class="page"><div class="two"><div class="card"><h2>Activation funnel</h2><div class="chart"><canvas id="funnel"></canvas></div></div>
+<div class="card"><h2>Signal summary</h2><div class="row"><div><b>Onboarding is the bottleneck</b><div class="muted">Largest conversion loss occurs early.</div></div><span class="pill">High</span></div>
+<div class="row"><div><b>Reporting is sticky</b><div class="muted">Weekly summary has strong sentiment.</div></div><span class="pill">Keep</span></div>
+<div class="row"><div><b>Collaboration is unmet</b><div class="muted">Repeated teammate-invite requests.</div></div><span class="pill">Explore</span></div></div></div></section>
+
+<section id="prioritize" class="page"><div class="card"><h2>RICE prioritization calculator</h2><div class="formgrid">
+<div><label>Reach</label><input class="input" id="reach" type="number" value="5000"></div>
+<div><label>Impact (0.25–3)</label><input class="input" id="impact" type="number" step=".25" value="2"></div>
+<div><label>Confidence (0–1)</label><input class="input" id="confidence" type="number" step=".05" value=".8"></div>
+<div><label>Effort (person-weeks)</label><input class="input" id="effort" type="number" value="4"></div></div>
+<button class="btn primary" onclick="rice()">Calculate RICE score</button><div id="riceout" class="result" style="margin-top:12px">RICE = (Reach × Impact × Confidence) ÷ Effort</div></div></section>
+
+<section id="prd" class="page"><div class="card"><h2>AI-style PRD generator</h2><p class="muted">Generate a first-pass PRD from a feature idea.</p>
+<textarea class="area" id="idea" placeholder="e.g. Smart onboarding checklist"></textarea><button class="btn primary" onclick="makePRD()">Generate PRD</button>
+<div id="prdout" class="result" style="margin-top:12px">Your PRD will appear here.</div></div></section>
+
+<section id="feedback" class="page"><div class="card"><h2>Customer feedback synthesis</h2>
+<div class="feedback"><div><b>“Setup takes too long.”</b><div class="muted">186 mentions</div></div><span class="tag">Onboarding</span><span class="tag">Negative</span></div>
+<div class="feedback"><div><b>“I love the weekly summary.”</b><div class="muted">142 mentions</div></div><span class="tag">Reporting</span><span class="tag">Positive</span></div>
+<div class="feedback"><div><b>“I want to invite teammates.”</b><div class="muted">97 mentions</div></div><span class="tag">Collaboration</span><span class="tag">Opportunity</span></div>
+<div class="feedback"><div><b>“Export should support CSV.”</b><div class="muted">74 mentions</div></div><span class="tag">Export</span><span class="tag">Request</span></div></div></section>
+
+<section id="case" class="page"><div class="card case"><h2>APM Case Study</h2>
+<p><b>Problem:</b> Product teams spend too much time converting scattered usage signals and customer comments into a prioritized roadmap.</p>
+<p><b>Hypothesis:</b> A lightweight decision workspace can combine product metrics, feedback themes and prioritization into one repeatable workflow.</p>
+<p><b>Solution:</b> AI Product Pulse presents KPIs, funnel signals, feedback themes, RICE scoring and a first-pass PRD generator.</p>
+<p><b>Success metrics:</b> activation rate, feature adoption, time-to-decision, PRD turnaround time and stakeholder confidence.</p>
+<p><b>Trade-offs:</b> This prototype uses synthetic data and local browser logic rather than production analytics APIs.</p>
+<p><b>Next steps:</b> Connect Mixpanel/Amplitude, add authentication, persist roadmap decisions and evaluate recommendations against historical launches.</p>
+</div></section></main></div>
+<script>
+function show(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+function rice(){let r=+reach.value,i=+impact.value,c=+confidence.value,e=+effort.value;let s=(r*i*c/e).toFixed(1);riceout.textContent=`RICE score: ${s}\n\nHigher scores indicate stronger expected impact relative to effort.\nAssumptions: Reach=${r}, Impact=${i}, Confidence=${c}, Effort=${e} person-weeks.`}
+function makePRD(){let x=idea.value.trim()||'Smart onboarding';prdout.textContent=`PRD — ${x}\n\nProblem\nUsers need a faster, clearer path to the first value moment.\n\nGoal\nIncrease activation by reducing early-product friction.\n\nUser story\nAs a new user, I want guided steps so I can reach value without guessing what to do next.\n\nMVP requirements\n1. Show a contextual checklist.\n2. Track completion of each step.\n3. Allow dismiss/resume.\n4. Instrument activation events.\n\nSuccess metrics\n• Activation rate\n• Time to aha moment\n• Checklist completion\n• Drop-off by step\n\nRisks\nOver-guidance may annoy experienced users; test against a control group.\n\nAI-assisted first draft — validate with users and engineering.`}
+new Chart(document.getElementById('trend'),{type:'line',data:{labels:['W1','W2','W3','W4','W5','W6','W7'],datasets:[{label:'Activation %',data:[55,57,59,61,60,65,68]}]},options:{responsive:true,maintainAspectRatio:false}})
+new Chart(document.getElementById('funnel'),{type:'bar',data:{labels:['Visited','Account','Onboarding','Aha moment'],datasets:[{label:'Users %',data:[100,76,61,48]}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{x:{max:100}}}})
+</script></body></html>
